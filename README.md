@@ -18,7 +18,7 @@ width. This plugin adds a slider that works for the **editor and reading view**,
 
 ## Requirements
 
-- Obsidian **1.13.0** or newer (the settings tab uses the declarative settings API).
+- Obsidian **1.13.1** or newer (the settings tab uses the declarative settings API).
 - No account, no subscription, no payment.
 
 ## Install
