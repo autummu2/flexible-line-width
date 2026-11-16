@@ -1,0 +1,14 @@
+node_modules/
+coverage/
+dist/
+release/
+*.log*
+
+# Plugin runtime data and local deployment configuration
+data.json
+.env
+.env.*
+.deploy-path
+
+# Build output (rebuilt by CI for every release)
+main.js

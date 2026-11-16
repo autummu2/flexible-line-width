@@ -1,0 +1,226 @@
+/* ============================================================
+   Flexible Line Width
+   宽度本体由 JS 写在窗格容器的 CSS 变量上：
+     --file-line-width / --line-width / --max-width
+   这里只补两件事：
+   1) 关闭“可读行宽”时的兜底约束
+   2) 面板 / 状态栏 / 设置页控件的外观
+   ============================================================ */
+
+/* ---------- 1. 兜底：仅在“可读行宽”被关闭时生效 ---------- */
+
+[data-euw-width] .markdown-source-view:not(.is-readable-line-width) .cm-sizer,
+[data-euw-width] .markdown-preview-view:not(.is-readable-line-width) .markdown-preview-sizer {
+  max-width: var(--euw-width, var(--file-line-width)) !important;
+  margin-inline: auto !important;
+}
+
+[data-euw-width] .markdown-source-view:not(.is-readable-line-width) .cm-content,
+[data-euw-width] .markdown-source-view:not(.is-readable-line-width) .cm-line {
+  max-width: var(--euw-width, var(--file-line-width)) !important;
+}
+
+/* ---------- 1b. 表格与正文同宽 ---------- */
+
+/* Minimal 给表格左右各留了 16px 的拖拽手柄空间（--table-drag-padding），
+   会让表格比正文宽出一截。这里把它去掉，使表格外框严格等于行宽。 */
+[data-euw-width] .markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div:has(>table),
+[data-euw-width] .markdown-source-view.mod-cm6.is-readable-line-width .cm-content .cm-table-widget {
+  padding-inline: 0 !important;
+}
+
+/* ---------- 2. 状态栏 ---------- */
+
+.euw-status {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.euw-status:hover {
+  color: var(--text-normal);
+}
+
+.euw-status-icon {
+  opacity: 0.65;
+}
+
+.euw-status-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3. 弹出面板 ---------- */
+
+.euw-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: transparent;
+}
+
+.euw-panel {
+  position: fixed;
+  z-index: 1001;
+  box-sizing: border-box;
+  width: 348px;
+  padding: 14px 16px 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l, 12px);
+  background: var(--background-primary);
+  box-shadow: var(--shadow-l, 0 10px 30px rgba(0, 0, 0, 0.25));
+  color: var(--text-normal);
+  font-size: var(--font-ui-small, 13px);
+}
+
+.euw-panel.is-centered {
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 380px);
+}
+
+.euw-panel-header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.euw-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.euw-panel-file {
+  flex: 1;
+  overflow: hidden;
+  color: var(--text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ---------- 4. 宽度控件 ---------- */
+
+.euw-control {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.euw-control-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.euw-range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--interactive-accent);
+}
+
+.euw-control-value {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.euw-number {
+  width: 68px;
+  padding: 3px 6px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.euw-unit {
+  width: 62px;
+  padding: 3px 4px;
+}
+
+.euw-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.euw-presets button,
+.euw-scope,
+.euw-panel button.euw-action {
+  padding: 3px 9px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s, 6px);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller, 12px);
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.euw-presets button:hover,
+.euw-scope:hover,
+.euw-panel button.euw-action:hover {
+  color: var(--text-normal);
+  background: var(--background-modifier-hover);
+}
+
+.euw-scope.is-active {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* ---------- 5. 面板底部 ---------- */
+
+.euw-panel-scopes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.euw-panel-scopes-label {
+  color: var(--text-muted);
+}
+
+.euw-panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.euw-panel-summary {
+  flex: 1;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.euw-panel button.euw-action.mod-cta {
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+/* ---------- 6. 设置页 ---------- */
+
+.euw-setting-control {
+  padding: 6px 0 10px;
+}
+
+.euw-setting-control .euw-control {
+  max-width: 420px;
+}
+
+.euw-hint {
+  margin: 4px 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller, 12px);
+  line-height: 1.5;
+}
