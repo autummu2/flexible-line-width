@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [1.2.1] - 2026-11-30
+
+### Changed
+
+- Device settings now use Obsidian's vault-scoped local storage (`app.loadLocalStorage` /
+  `app.saveLocalStorage`) instead of `window.localStorage`. Device defaults are re-created on the
+  first launch after upgrading, so set the device name, default width and scale once more.
+- Minimal's table drag padding is zeroed through `--table-drag-padding` / `--table-drag-space`
+  instead of an `!important` override, so tables still match the text column exactly.
+
+### Fixed
+
+- Removed the `!important` and `:has` rules from `styles.css`, and moved the width panel's maximum
+  width to a CSS custom property, addressing the Community review findings.
+
 ## [1.2.0] - 2026-11-16
 
 ### Added

@@ -23,7 +23,6 @@ import {
 } from './width';
 import type {
   DeviceProfile,
-  KeyValueStorage,
   PluginSettings,
   ResolvedWidth,
   Scope,
@@ -39,25 +38,6 @@ export const DEFAULT_SETTINGS: PluginSettings = {
   showStatusBar: true,
 };
 
-function browserStorage(): KeyValueStorage {
-  return {
-    getItem(key) {
-      try {
-        return window.localStorage.getItem(key);
-      } catch {
-        return null;
-      }
-    },
-    setItem(key, value) {
-      try {
-        window.localStorage.setItem(key, value);
-      } catch {
-        // localStorage can be unavailable; only per-device values are affected.
-      }
-    },
-  };
-}
-
 export default class FlexibleLineWidth extends Plugin {
   settings: PluginSettings = { ...DEFAULT_SETTINGS };
   device: DeviceProfile = { id: '', label: '', width: null, scale: 1 };
@@ -72,7 +52,10 @@ export default class FlexibleLineWidth extends Plugin {
   async onload(): Promise<void> {
     await this.loadSettings();
 
-    this.store = new DeviceStore(browserStorage(), this.vaultName());
+    this.store = new DeviceStore({
+      load: (key) => this.app.loadLocalStorage(key) as unknown,
+      save: (key, value) => this.app.saveLocalStorage(key, value),
+    });
     this.device = this.store.load(Platform.isMobile);
 
     this.panel = new WidthPanel(this);
@@ -138,14 +121,6 @@ export default class FlexibleLineWidth extends Plugin {
 
   saveDevice(): void {
     this.store.save(this.device);
-  }
-
-  private vaultName(): string {
-    try {
-      return this.app.vault.getName() || 'vault';
-    } catch {
-      return 'vault';
-    }
   }
 
   /* ------------------------------- geometry ------------------------------ */

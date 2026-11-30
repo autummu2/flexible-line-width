@@ -41,8 +41,13 @@ export interface ResolvedWidth {
   source: Source;
 }
 
-/** Minimal storage interface so the device store can be tested without a DOM. */
-export interface KeyValueStorage {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
+/**
+ * Minimal storage interface for per-device values. The plugin wires this to
+ * Obsidian's vault-scoped `app.loadLocalStorage` / `app.saveLocalStorage`, so
+ * the device settings never sync through the vault and no DOM is required in
+ * tests.
+ */
+export interface DeviceStorage {
+  load(key: string): unknown;
+  save(key: string, value: unknown): void;
 }

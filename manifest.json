@@ -1,7 +1,7 @@
 {
   "id": "flexible-line-width",
   "name": "Flexible Line Width",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "minAppVersion": "1.13.1",
   "description": "Set the editor line width per note, per device and globally, in px, percent or rem.",
   "author": "mumu",

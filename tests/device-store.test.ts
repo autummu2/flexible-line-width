@@ -5,13 +5,13 @@ import {
   DeviceStore,
   normalizeDevice,
 } from '../src/device-store';
-import type { KeyValueStorage } from '../src/types';
+import type { DeviceStorage } from '../src/types';
 
-function memoryStorage(initial: Record<string, string> = {}): KeyValueStorage {
+function memoryStorage(initial: Record<string, unknown> = {}): DeviceStorage {
   const data = new Map(Object.entries(initial));
   return {
-    getItem: (key) => data.get(key) ?? null,
-    setItem: (key, value) => {
+    load: (key) => data.get(key) ?? null,
+    save: (key, value) => {
       data.set(key, value);
     },
   };
@@ -45,32 +45,32 @@ describe('normalizeDevice', () => {
 });
 
 describe('DeviceStore', () => {
-  it('persists per vault and round-trips values', () => {
+  it('uses the vault-scoped Obsidian storage and round-trips values', () => {
     const storage = memoryStorage();
-    const store = new DeviceStore(storage, 'my-vault');
-    expect(store.key()).toBe('flexible-line-width:device:my-vault');
+    const store = new DeviceStore(storage);
+    expect(store.key()).toBe('flexible-line-width:device');
 
     const device = store.load(false);
     expect(device.label).toBe('Desktop');
 
     store.save({ ...device, label: 'Laptop', scale: 0.8 });
-    const reloaded = new DeviceStore(storage, 'my-vault').load(false);
+    const reloaded = new DeviceStore(storage).load(false);
     expect(reloaded.label).toBe('Laptop');
     expect(reloaded.scale).toBe(0.8);
   });
 
-  it('survives broken JSON and storage errors', () => {
-    const broken = memoryStorage({ 'flexible-line-width:device:v': '{not json' });
-    expect(new DeviceStore(broken, 'v').load(true).label).toBe('Mobile');
+  it('survives broken data and storage errors', () => {
+    const broken = memoryStorage({ 'flexible-line-width:device': '{not json' });
+    expect(new DeviceStore(broken).load(true).label).toBe('Mobile');
 
-    const failing: KeyValueStorage = {
-      getItem: () => {
+    const failing: DeviceStorage = {
+      load: () => {
         throw new Error('blocked');
       },
-      setItem: () => {
+      save: () => {
         throw new Error('blocked');
       },
     };
-    expect(() => new DeviceStore(failing, 'v').load(false)).not.toThrow();
+    expect(() => new DeviceStore(failing).load(false)).not.toThrow();
   });
 });

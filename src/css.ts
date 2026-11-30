@@ -23,6 +23,10 @@ export const THEME_VARS = [
   '--container-map-max-width',
   '--container-iframe-width',
   '--container-iframe-max-width',
+  // Minimal reserves horizontal drag-handle space around tables; drop it so the
+  // table box matches the text column exactly (no !important / :has needed).
+  '--table-drag-space',
+  '--table-drag-padding',
 ] as const;
 
 export const CSS_PROPS = [
@@ -59,7 +63,7 @@ export function applyWidthVars(el: HTMLElement, css: string, useThemeVars: boole
   const vars: Record<string, string> = {
     '--max-width': '100%',
     '--content-margin-start': half,
-    // Tables match the text column exactly (styles.css removes the horizontal drag padding).
+    // Tables match the text column exactly (the drag padding above is zeroed).
     '--container-table-width': css,
     '--container-dataview-table-width': css,
     '--container-table-max-width': '100%',
@@ -74,6 +78,8 @@ export function applyWidthVars(el: HTMLElement, css: string, useThemeVars: boole
     '--container-map-max-width': '100%',
     '--container-iframe-width': css,
     '--container-iframe-max-width': '100%',
+    '--table-drag-space': '0px',
+    '--table-drag-padding': '0px',
   };
   for (const [prop, value] of Object.entries(vars)) style.setProperty(prop, value);
   el.setAttribute('data-euw-width', '');

@@ -38,7 +38,7 @@ Open the panel from the status bar item (`↔`), the ribbon icon, or the command
 | --- | --- | --- |
 | Note · all devices | `line-width` frontmatter | yes |
 | Note · this device | `line-width.<device name>` in frontmatter | yes |
-| Device default | `localStorage` on this device | no |
+| Device default | Obsidian's local storage for this vault (this device) | no |
 | Global default | plugin `data.json` | yes |
 
 Resolution order: note (this device) › note default/scalar › device default › global default ›
@@ -86,8 +86,8 @@ work well around 0.4–0.5.
 - **Note changes are explicit.** Nothing is written to a note until you press **Apply**; only the
   `line-width` property is added or removed, via `FileManager.processFrontMatter`.
 - **Where data lives**: per-note values in the note's frontmatter; the global default in the
-  plugin's `data.json` inside the vault; device name, device default and scale in the browser
-  `localStorage` of that device (not synced).
+  plugin's `data.json` inside the vault; device name, device default and scale in Obsidian's
+  vault-scoped local storage on that device (`app.loadLocalStorage` / `app.saveLocalStorage`, not synced).
 - **Bulk operations**: none. The plugin never rewrites all notes.
 
 ## Development

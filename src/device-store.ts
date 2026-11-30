@@ -1,10 +1,10 @@
-import type { DeviceProfile, KeyValueStorage } from './types';
+import type { DeviceProfile, DeviceStorage } from './types';
 import { clamp, normalizeWidth, round } from './width';
 
 export const DEVICE_SCALE_MIN = 0.2;
 export const DEVICE_SCALE_MAX = 2;
 
-const STORAGE_PREFIX = 'flexible-line-width:device:';
+const STORAGE_KEY = 'flexible-line-width:device';
 
 function randomId(): string {
   return Math.random().toString(36).slice(2, 8);
@@ -29,24 +29,23 @@ export function normalizeDevice(raw: unknown, isMobile: boolean): DeviceProfile 
 }
 
 /**
- * Per-device values live in localStorage so they never sync through the vault.
- * The storage key is scoped by vault name to avoid leaking values between vaults.
+ * Per-device values live in Obsidian's vault-scoped localStorage
+ * (`app.loadLocalStorage` / `app.saveLocalStorage`) so they never sync through
+ * the vault.
  */
 export class DeviceStore {
-  constructor(
-    private readonly storage: KeyValueStorage,
-    private readonly vaultName: string
-  ) {}
+  constructor(private readonly storage: DeviceStorage) {}
 
   key(): string {
-    return STORAGE_PREFIX + (this.vaultName || 'vault');
+    return STORAGE_KEY;
   }
 
   load(isMobile: boolean): DeviceProfile {
     let raw: unknown = null;
     try {
-      const text = this.storage.getItem(this.key());
-      raw = text ? JSON.parse(text) : null;
+      raw = this.storage.load(this.key());
+      // Obsidian normally returns the parsed value; accept a JSON string too.
+      if (typeof raw === 'string') raw = JSON.parse(raw) as unknown;
     } catch {
       raw = null;
     }
@@ -57,9 +56,9 @@ export class DeviceStore {
 
   save(device: DeviceProfile): void {
     try {
-      this.storage.setItem(this.key(), JSON.stringify(device));
+      this.storage.save(this.key(), device);
     } catch {
-      // localStorage can be unavailable (private mode); only the per-device default is affected.
+      // Storage can be unavailable; only the per-device default is affected.
     }
   }
 }

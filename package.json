@@ -1,6 +1,6 @@
 {
   "name": "flexible-line-width",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Set the editor line width per note, per device and globally.",
   "main": "main.js",
   "scripts": {

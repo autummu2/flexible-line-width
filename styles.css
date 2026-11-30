@@ -11,23 +11,19 @@
 
 [data-euw-width] .markdown-source-view:not(.is-readable-line-width) .cm-sizer,
 [data-euw-width] .markdown-preview-view:not(.is-readable-line-width) .markdown-preview-sizer {
-  max-width: var(--euw-width, var(--file-line-width)) !important;
-  margin-inline: auto !important;
+  max-width: var(--euw-width, var(--file-line-width));
+  margin-inline: auto;
 }
 
 [data-euw-width] .markdown-source-view:not(.is-readable-line-width) .cm-content,
 [data-euw-width] .markdown-source-view:not(.is-readable-line-width) .cm-line {
-  max-width: var(--euw-width, var(--file-line-width)) !important;
+  max-width: var(--euw-width, var(--file-line-width));
 }
 
 /* ---------- 1b. 表格与正文同宽 ---------- */
 
-/* Minimal 给表格左右各留了 16px 的拖拽手柄空间（--table-drag-padding），
-   会让表格比正文宽出一截。这里把它去掉，使表格外框严格等于行宽。 */
-[data-euw-width] .markdown-preview-view.is-readable-line-width .markdown-preview-sizer > div:has(>table),
-[data-euw-width] .markdown-source-view.mod-cm6.is-readable-line-width .cm-content .cm-table-widget {
-  padding-inline: 0 !important;
-}
+/* 见 src/css.ts：把 Minimal 的 --table-drag-padding / --table-drag-space 置 0，
+   表格外框即等于行宽，无需额外选择器或强制声明。 */
 
 /* ---------- 2. 状态栏 ---------- */
 
@@ -65,6 +61,7 @@
   z-index: 1001;
   box-sizing: border-box;
   width: 348px;
+  max-width: var(--euw-panel-max-width, calc(100vw - 24px));
   padding: 14px 16px 12px;
   border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-l, 12px);

@@ -262,7 +262,9 @@ export class WidthPanel {
     if (!this.root) return;
     const width = this.root.offsetWidth || 348;
     const viewportWidth = window.innerWidth;
-    this.root.setCssProps({ 'max-width': Math.max(280, viewportWidth - 24) + 'px' });
+    this.root.setCssProps({
+      '--euw-panel-max-width': Math.max(280, viewportWidth - 24) + 'px',
+    });
 
     if (anchorEl) {
       const rect = anchorEl.getBoundingClientRect();
