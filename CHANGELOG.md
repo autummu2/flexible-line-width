@@ -16,6 +16,7 @@ All notable changes to this project are documented here. The format follows
 ### Changed
 
 - TypeScript sources bundled with esbuild; `main.js` is generated and no longer committed.
+- Relicensed from MIT to GPL-3.0-only.
 - `minAppVersion` raised to 1.13.0.
 - All DOM is built with Obsidian element helpers; timers use `window.setTimeout`.
 

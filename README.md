@@ -142,4 +142,4 @@ line-width:
 
 ## License
 
-MIT
+GPL-3.0-only. See [LICENSE](LICENSE) for the full text.

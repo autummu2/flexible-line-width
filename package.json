@@ -20,7 +20,7 @@
     "readable-line-length"
   ],
   "author": "mumu",
-  "license": "MIT",
+  "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/autummu2/flexible-line-width.git"

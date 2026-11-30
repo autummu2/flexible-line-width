@@ -50,3 +50,8 @@ child processes. Coverage thresholds live in `vitest.config.ts`.
 4. Commit, push to `main`, then create a tag that exactly matches the manifest version
    (for example `1.2.0`, without a `v` prefix).
 5. The `release.yml` workflow builds the plugin, attests the assets and creates the GitHub release.
+
+## License
+
+The project is licensed under GPL-3.0-only. By contributing you agree that your contribution is
+distributed under the same license.
