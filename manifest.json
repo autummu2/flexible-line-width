@@ -5,5 +5,6 @@
   "minAppVersion": "1.13.1",
   "description": "Set the editor line width per note, per device and globally, in px, percent or rem.",
   "author": "mumu",
+  "authorUrl": "https://github.com/autummu2",
   "isDesktopOnly": false
 }
